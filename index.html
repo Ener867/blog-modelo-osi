@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Blog académico sobre el Modelo de Referencia OSI (Open Systems Interconnection), análisis de las 7 capas, protocolos y normas APA." />
+  <meta name="keywords" content="Modelo OSI, capas OSI, redes de computadoras, protocolos de red, UMG" />
+  <meta name="author" content="Ener Ivandrio Vásquez Barrios" />
+  <title>Modelo de Referencia OSI | Ener Vásquez — UMG</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+  <!-- Decoraciones de fondo -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ═══════════════════════════════════════
+       NAVEGACIÓN
+       ═══════════════════════════════════════ -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="topbar-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        Modelo OSI
+      </a>
+
+      <div class="topbar-nav" id="mobileNav">
+        <a href="#introduccion">Introducción</a>
+        <a href="#capas-inferiores">Medios (1-3)</a>
+        <a href="#capa-transporte">Transporte (4)</a>
+        <a href="#capas-superiores">Host (5-7)</a>
+        <a href="#referencias">Referencias</a>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="pill">Investigación Académica</span>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════
+       HERO / PORTADA
+       ═══════════════════════════════════════ -->
+  <header class="hero">
+    <img
+      src="assets/images/hero.png"
+      alt="Representación abstracta cibernética del Modelo OSI y el flujo de datos"
+      class="hero__bg"
+    />
+    <div class="hero__gradient"></div>
+
+    <div class="hero__body">
+      <div class="hero__eyebrow">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+        </svg>
+        Arquitectura de Redes
+      </div>
+
+      <h1 class="hero__title">
+        Modelo de Referencia <br>
+        <span class="highlight">OSI (ISO 7498)</span>
+      </h1>
+
+      <p class="hero__desc">
+        Análisis profundo de la arquitectura de interconexión de sistemas abiertos. Un viaje
+        a través de las 7 capas que hacen posible la comunicación global entre computadoras.
+      </p>
+
+      <!-- DATOS DEL CURSO -->
+      <div class="course-strip">
+        <div class="course-strip__item">
+          <span class="course-strip__label">Estudiante</span>
+          <span class="course-strip__value">Ener Ivandrio Vásquez Barrios</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Carné</span>
+          <span class="course-strip__value course-strip__value--mono">0903-23-21412</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Curso</span>
+          <span class="course-strip__value">Redes de Computadoras I</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Sección</span>
+          <span class="course-strip__value">Sección B</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Docente</span>
+          <span class="course-strip__value">Ing. Carlos Augusto Godinez Guzmán</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Universidad</span>
+          <span class="course-strip__value">Universidad Mariano Gálvez de Guatemala</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Fecha</span>
+          <span class="course-strip__value">07 de agosto de 2026</span>
+        </div>
+        <div class="course-strip__item">
+          <span class="course-strip__label">Tema</span>
+          <span class="course-strip__value">Modelo de Referencia OSI</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN 01 — INTRODUCCIÓN
+       ═══════════════════════════════════════ -->
+  <section class="section" id="introduccion">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="sec-label">01 — Antecedentes</div>
+        <h2 class="sec-title">¿Qué es el Modelo OSI?</h2>
+      </div>
+
+      <div class="intro-block reveal">
+        <p>
+          En la década de 1970 y principios de 1980, el crecimiento de las redes de computadoras fue caótico. Cada fabricante (como IBM o DEC) desarrollaba su propia arquitectura de red patentada. Esto significaba que una computadora fabricada por IBM no podía comunicarse con una fabricada por otra compañía. Para solucionar este problema de incompatibilidad, la <strong>Organización Internacional de Normalización (ISO)</strong> publicó en 1984 el <strong>Modelo de Referencia OSI</strong> (<em>Open Systems Interconnection</em>).
+        </p>
+        <p>
+          El Modelo OSI es un marco conceptual que divide las funciones de comunicación de red en siete capas lógicas distintas. Aunque hoy en día el protocolo predominante es TCP/IP, el modelo OSI sigue siendo el estándar universal para enseñar redes, diagnosticar problemas y estandarizar el hardware y software de telecomunicaciones (Stallings, 2014).
+        </p>
+      </div>
+
+      <div class="blockquote reveal">
+        "El modelo OSI en sí mismo no es una arquitectura de red porque no especifica los servicios y protocolos exactos que deben usarse en cada capa. Solo dice lo que debe hacer cada capa. Sin embargo, ISO también produjo estándares separados para las capas."
+        <cite>Tanenbaum, A. S., &amp; Wetherall, D. J. (2011). <em>Computer Networks</em> (5.ª ed., p. 41). Pearson Education.</cite>
+      </div>
+
+      <div class="img-block reveal">
+        <img src="assets/images/layers.png" alt="Infografía 3D de las 7 capas del modelo OSI" loading="lazy" />
+        <div class="img-block__caption">
+          <strong>Figura 1.</strong> Representación gráfica de la pila de 7 capas del Modelo OSI. Elaboración propia (2026).
+        </div>
+      </div>
+
+      <div class="callout callout--blue reveal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--a1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="callout__body">
+          <h4>Encapsulamiento de Datos</h4>
+          <p>
+            Cuando los datos descienden desde la Capa 7 hasta la Capa 1, cada capa añade su propia información de control (encabezado o <em>header</em>) al paquete de datos original. Este proceso se conoce como <strong>encapsulamiento</strong>. Al llegar al destino, el proceso inverso (desencapsulamiento) ocurre al subir las capas (Kurose &amp; Ross, 2017).
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN 02 — CAPAS DE MEDIOS (1-3)
+       ═══════════════════════════════════════ -->
+  <section class="section" id="capas-inferiores">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="sec-label">02 — Capas de Hardware y Medios</div>
+        <h2 class="sec-title">Las Capas Inferiores (1 a 3)</h2>
+        <p class="sec-sub">
+          Estas tres capas están íntimamente ligadas al hardware de red y son responsables de 
+          transportar la información físicamente de un nodo a otro a través de la red.
+        </p>
+      </div>
+
+      <!-- CAPA 1 -->
+      <div class="layer-card layer-1 reveal">
+        <div class="layer-header">
+          <div class="layer-num">1</div>
+          <h3 class="layer-title">Capa Física (Physical Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          La Capa 1 se encarga de la transmisión de bits sin procesar a través de un canal de comunicación. 
+          Su objetivo es garantizar que cuando un lado envíe un bit 1, el otro lado lo reciba como un bit 1. 
+          Aquí se definen las especificaciones eléctricas, mecánicas (forma de los conectores) y de temporización (Forouzan, 2013).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Bits</span>
+          <span class="layer-badge">Equipos: Hubs, Repetidores, Cables, Fibra, Antenas</span>
+          <span class="layer-badge">Ejemplos: RJ-45, V.35, 802.11 (Radio), Bluetooth (PHY)</span>
+        </div>
+      </div>
+
+      <!-- CAPA 2 -->
+      <div class="layer-card layer-2 reveal">
+        <div class="layer-header">
+          <div class="layer-num">2</div>
+          <h3 class="layer-title">Capa de Enlace de Datos (Data Link Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          Toma una transmisión de bits sin procesar de la capa física y la transforma en un enlace libre de 
+          errores para la capa de red. Para lograrlo, divide los datos en "tramas" (frames) e implementa 
+          mecanismos de control de flujo y detección de errores. Esta capa usa direcciones físicas (MAC) para 
+          identificar dispositivos en la misma red local (LAN) (Stallings, 2014).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Tramas (Frames)</span>
+          <span class="layer-badge">Equipos: Switches (Conmutadores), Bridges, Tarjetas NIC</span>
+          <span class="layer-badge">Protocolos: Ethernet (802.3), PPP, HDLC, Frame Relay</span>
+        </div>
+      </div>
+
+      <!-- CAPA 3 -->
+      <div class="layer-card layer-3 reveal">
+        <div class="layer-header">
+          <div class="layer-num">3</div>
+          <h3 class="layer-title">Capa de Red (Network Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          Esta capa es el "GPS" de Internet. Se encarga del enrutamiento de los paquetes desde su origen 
+          hasta su destino a través de múltiples redes distintas. Aquí se implementa el direccionamiento 
+          lógico (Direcciones IP), lo que permite que un paquete sepa cómo llegar a una red en el otro 
+          lado del mundo encontrando la ruta más óptima (Kurose &amp; Ross, 2017).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Paquetes (Packets)</span>
+          <span class="layer-badge">Equipos: Routers (Enrutadores), Switches Capa 3</span>
+          <span class="layer-badge">Protocolos: IPv4, IPv6, ICMP (Ping), OSPF, BGP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN 03 — CAPA DE TRANSPORTE (4)
+       ═══════════════════════════════════════ -->
+  <section class="section" id="capa-transporte">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="sec-label">03 — El Corazón del Modelo</div>
+        <h2 class="sec-title">La Capa de Transporte (Capa 4)</h2>
+        <p class="sec-sub">
+          La Capa 4 es el puente crítico entre el hardware de red (capas 1-3) y el software de 
+          aplicación (capas 5-7). Aísla a las capas superiores de los detalles de transmisión.
+        </p>
+      </div>
+
+      <div class="layer-card layer-4 reveal">
+        <div class="layer-header">
+          <div class="layer-num">4</div>
+          <h3 class="layer-title">Capa de Transporte (Transport Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          Su función principal es aceptar los datos de la capa de sesión, dividirlos en unidades más 
+          pequeñas si es necesario (segmentos), y pasarlos a la capa de red, asegurando que todas las 
+          piezas lleguen correctamente al otro extremo. Aquí se define si la conexión será "confiable" 
+          (TCP, que asegura la entrega) o "rápida pero sin garantías" (UDP, útil para streaming de video) 
+          (Tanenbaum &amp; Wetherall, 2011). También introduce los puertos (ej. Puerto 80 para HTTP).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Segmentos (TCP) / Datagramas (UDP)</span>
+          <span class="layer-badge">Equipos: Firewalls (Inspección de estado), Balanceadores de Carga</span>
+          <span class="layer-badge">Protocolos: TCP (Transmission Control Protocol), UDP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       SECCIÓN 04 — CAPAS SUPERIORES (5-7)
+       ═══════════════════════════════════════ -->
+  <section class="section" id="capas-superiores">
+    <div class="wrap">
+
+      <div class="reveal">
+        <div class="sec-label">04 — Capas de Host / Software</div>
+        <h2 class="sec-title">Las Capas Superiores (5 a 7)</h2>
+        <p class="sec-sub">
+          Estas capas están implementadas casi en su totalidad en software dentro del sistema 
+          operativo o en las aplicaciones del usuario (navegadores, clientes de correo).
+        </p>
+      </div>
+
+      <!-- CAPA 5 -->
+      <div class="layer-card layer-5 reveal">
+        <div class="layer-header">
+          <div class="layer-num">5</div>
+          <h3 class="layer-title">Capa de Sesión (Session Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          Permite a los usuarios de diferentes máquinas establecer sesiones entre ellos. Administra el 
+          diálogo, controlando quién transmite y cuándo. Además, ofrece puntos de sincronización (checkpoints) 
+          para que, si cae una conexión descargando un archivo de 2 GB, no se empiece desde cero sino 
+          desde el último punto guardado (Forouzan, 2013).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Datos (Data)</span>
+          <span class="layer-badge">Software: APIs del Sistema Operativo</span>
+          <span class="layer-badge">Protocolos: NetBIOS, RPC, PPTP</span>
+        </div>
+      </div>
+
+      <!-- CAPA 6 -->
+      <div class="layer-card layer-6 reveal">
+        <div class="layer-header">
+          <div class="layer-num">6</div>
+          <h3 class="layer-title">Capa de Presentación (Presentation Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          A diferencia de las capas inferiores que se preocupan por mover bits de un lado a otro, la capa de 
+          presentación se preocupa por la sintaxis y la semántica de la información transmitida. Traduce datos 
+          entre formatos distintos (por ejemplo, de ASCII a EBCDIC). Además, aquí ocurren los procesos 
+          de compresión de datos y cifrado (como TLS/SSL para conexiones seguras) (Stallings, 2014).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Datos (Data)</span>
+          <span class="layer-badge">Función: Traducción, Cifrado, Compresión</span>
+          <span class="layer-badge">Formatos: JPEG, ASCII, TLS/SSL, MPEG</span>
+        </div>
+      </div>
+
+      <!-- CAPA 7 -->
+      <div class="layer-card layer-7 reveal">
+        <div class="layer-header">
+          <div class="layer-num">7</div>
+          <h3 class="layer-title">Capa de Aplicación (Application Layer)</h3>
+        </div>
+        <p class="layer-desc">
+          La capa más cercana al usuario final. No se refiere al programa que usa el usuario (como Google Chrome), 
+          sino a los protocolos que esos programas utilizan para comunicarse con la red. Contiene una variedad de 
+          protocolos que se necesitan frecuentemente, como los que permiten la navegación web, la transferencia 
+          de archivos o el envío de correos electrónicos (Kurose &amp; Ross, 2017).
+        </p>
+        <div class="layer-meta">
+          <span class="layer-badge">PDU: Datos (Data)</span>
+          <span class="layer-badge">Software: Navegadores Web, Clientes de Correo, FTP</span>
+          <span class="layer-badge">Protocolos: HTTP, HTTPS, FTP, SMTP, DNS, SSH</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       REFERENCIAS APA
+       ═══════════════════════════════════════ -->
+  <section class="section" id="referencias">
+    <div class="wrap">
+      <div class="ref-block reveal">
+        <h2>Referencias Bibliográficas</h2>
+        <div class="ref-list">
+          <div class="ref-item">
+            Forouzan, B. A. (2013). <em>Data Communications and Networking</em> (5.ª ed.). McGraw-Hill Education.
+          </div>
+          <div class="ref-item">
+            Kurose, J. F., &amp; Ross, K. W. (2017). <em>Computer Networking: A Top-Down Approach</em> (7.ª ed.). Pearson.
+          </div>
+          <div class="ref-item">
+            Stallings, W. (2014). <em>Data and Computer Communications</em> (10.ª ed.). Pearson Education.
+          </div>
+          <div class="ref-item">
+            Tanenbaum, A. S., &amp; Wetherall, D. J. (2011). <em>Computer Networks</em> (5.ª ed.). Pearson Education.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__logo">Universidad Mariano Gálvez</div>
+      <p>Redes de Computadoras I — Sección B</p>
+      <p>Ener Ivandrio Vásquez Barrios (0903-23-21412)</p>
+      
+      <div class="footer__tags">
+        <span class="footer__tag">Modelo OSI</span>
+        <span class="footer__tag">Investigación</span>
+        <span class="footer__tag">Ingeniería</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

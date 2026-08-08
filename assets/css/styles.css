@@ -1,0 +1,707 @@
+/* ============================================================
+   BLOG: Modelo de Referencia OSI
+   Archivo: assets/css/styles.css
+   Autor:   Ener Ivandrio Vásquez Barrios
+   Curso:   Redes de Computadoras I — UMG 2026
+   ============================================================ */
+
+/* ─────────────────────────────────────────
+   1. RESET & VARIABLES GLOBALES
+   ───────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+:root {
+  /* Colores de fondo */
+  --bg-deep:   #040710;
+  --bg-card:   #0a101d;
+  --bg-card2:  #0d1527;
+
+  /* Colores de acento */
+  --a1:   #3b82f6;   /* azul brillante */
+  --a2:   #8b5cf6;   /* morado */
+  --a3:   #06b6d4;   /* cyan */
+  --a4:   #ec4899;   /* rosa fuerte */
+  --gold: #f59e0b;   /* dorado */
+  --green:#10b981;   /* verde éxito */
+  --red:  #ef4444;   /* rojo error */
+
+  /* Colores de texto */
+  --tp: #e2e8f0;   /* texto primario */
+  --ts: #94a3b8;   /* texto secundario */
+  --tm: #475569;   /* texto muted */
+
+  /* Bordes y sombras */
+  --border: rgba(59, 130, 246, 0.2);
+  --shadow: 0 8px 40px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.05);
+
+  /* Border radii */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 36px;
+}
+
+/* ─────────────────────────────────────────
+   2. BASE & TIPOGRAFÍA
+   ───────────────────────────────────────── */
+body {
+  background: var(--bg-deep);
+  color: var(--tp);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.2;
+}
+
+strong {
+  color: var(--tp);
+}
+
+/* Scrollbar personalizada */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-deep); }
+::-webkit-scrollbar-thumb { background: var(--a1); border-radius: 3px; }
+
+/* ─────────────────────────────────────────
+   3. DECORACIONES DE FONDO
+   ───────────────────────────────────────── */
+/* Grid punteado */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Orbs de luz de fondo */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+  animation: orbFloat 14s ease-in-out infinite alternate;
+}
+.orb-1 { width: 500px; height: 500px; background: var(--a1); top: -150px; right: -150px; }
+.orb-2 { width: 400px; height: 400px; background: var(--a2); bottom: 10%; left: -100px; animation-delay: -5s; }
+.orb-3 { width: 350px; height: 350px; background: var(--a3); top: 50%; right: 10%; animation-delay: -9s; }
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 20px) scale(1.05); }
+}
+
+/* ─────────────────────────────────────────
+   4. LAYOUT & CONTENEDORES
+   ───────────────────────────────────────── */
+.wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─────────────────────────────────────────
+   5. BARRA DE NAVEGACIÓN
+   ───────────────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(4, 7, 16, 0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--a1);
+  text-decoration: none;
+  letter-spacing: -0.2px;
+}
+
+.topbar-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.topbar-nav a {
+  color: var(--ts);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.topbar-nav a:hover,
+.topbar-nav a.active {
+  color: var(--tp);
+  background: rgba(59, 130, 246, 0.15);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pill {
+  background: linear-gradient(135deg, var(--a1), var(--a2));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--tp);
+  cursor: pointer;
+  padding: 4px;
+}
+
+/* ─────────────────────────────────────────
+   6. HERO / PORTADA
+   ───────────────────────────────────────── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 580px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.45;
+}
+
+.hero__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(4, 7, 16, 0.1)  0%,
+    rgba(4, 7, 16, 0.6)  50%,
+    rgba(4, 7, 16, 0.98) 100%
+  );
+}
+
+.hero__body {
+  position: relative;
+  z-index: 2;
+  padding: 64px 28px 72px;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  color: var(--a3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  animation: fadeUp 0.8s 0.15s ease both;
+}
+
+.hero__title .highlight {
+  background: linear-gradient(135deg, var(--a1), var(--a3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero__desc {
+  font-size: 1.05rem;
+  color: var(--ts);
+  max-width: 680px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+
+/* ─────────────────────────────────────────
+   7. TARJETA DE DATOS DEL CURSO (Hero)
+   ───────────────────────────────────────── */
+.course-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  background: rgba(10, 16, 29, 0.85);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 24px 28px;
+  backdrop-filter: blur(16px);
+  animation: fadeUp 0.8s 0.45s ease both;
+}
+
+.course-strip__item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.course-strip__label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--a1);
+}
+
+.course-strip__value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tp);
+  line-height: 1.3;
+}
+
+.course-strip__value--mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ─────────────────────────────────────────
+   8. SECCIONES GENÉRICAS
+   ───────────────────────────────────────── */
+.section {
+  padding: 72px 0;
+}
+
+.section + .section {
+  padding-top: 0;
+}
+
+.sec-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--a1);
+  margin-bottom: 14px;
+}
+
+.sec-label::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--a1);
+  border-radius: 2px;
+}
+
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.sec-sub {
+  font-size: 1.05rem;
+  color: var(--ts);
+  max-width: 720px;
+  margin-bottom: 48px;
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────
+   9. BLOQUE DE TEXTO INTRO
+   ───────────────────────────────────────── */
+.intro-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 40px 44px;
+  margin-bottom: 36px;
+}
+
+.intro-block p {
+  color: var(--ts);
+  font-size: 1.02rem;
+  margin-bottom: 18px;
+}
+
+.intro-block p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─────────────────────────────────────────
+   10. CITA / BLOCKQUOTE (APA)
+   ───────────────────────────────────────── */
+.blockquote {
+  border-left: 3px solid var(--a1);
+  background: rgba(59, 130, 246, 0.05);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 24px 32px;
+  margin: 36px 0;
+  font-style: italic;
+  color: var(--ts);
+  font-size: 1.05rem;
+}
+
+.blockquote cite {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--tm);
+}
+
+/* ─────────────────────────────────────────
+   11. CALLOUT / AVISO
+   ───────────────────────────────────────── */
+.callout {
+  border-radius: var(--r-md);
+  padding: 24px 28px;
+  margin: 32px 0;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.callout svg { flex-shrink: 0; margin-top: 2px; }
+
+.callout--blue { background: rgba(59,  130, 246, 0.08); border: 1px solid rgba(59,  130, 246, 0.25); }
+.callout--purp { background: rgba(139,  92, 246, 0.08); border: 1px solid rgba(139,  92, 246, 0.25); }
+.callout--gold { background: rgba(245, 158,  11, 0.08); border: 1px solid rgba(245, 158,  11, 0.25); }
+
+.callout__body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+.callout__body p  { font-size: 0.9rem; color: var(--ts); line-height: 1.65; }
+
+.callout--blue .callout__body h4 { color: var(--a1); }
+.callout--purp .callout__body h4 { color: var(--a2); }
+.callout--gold .callout__body h4 { color: var(--gold); }
+
+/* ─────────────────────────────────────────
+   12. OSI LAYER CARDS
+   ───────────────────────────────────────── */
+.layer-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 36px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.layer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow), 0 0 40px rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.layer-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.layer-num {
+  width: 48px;
+  height: 48px;
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--a1);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 800;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.layer-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tp);
+}
+
+.layer-desc {
+  font-size: 0.95rem;
+  color: var(--ts);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.layer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.layer-badge {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--tp);
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Layer Color Variants */
+.layer-1 .layer-num { background: rgba(239, 68, 68, 0.15); color: var(--red); }
+.layer-2 .layer-num { background: rgba(245, 158, 11, 0.15); color: var(--gold); }
+.layer-3 .layer-num { background: rgba(16, 185, 129, 0.15); color: var(--green); }
+.layer-4 .layer-num { background: rgba(6, 182, 212, 0.15); color: var(--a3); }
+.layer-5 .layer-num { background: rgba(59, 130, 246, 0.15); color: var(--a1); }
+.layer-6 .layer-num { background: rgba(139, 92, 246, 0.15); color: var(--a2); }
+.layer-7 .layer-num { background: rgba(236, 72, 153, 0.15); color: var(--a4); }
+
+/* ─────────────────────────────────────────
+   13. TABLA COMPARATIVA
+   ───────────────────────────────────────── */
+.table-wrap {
+  overflow-x: auto;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  margin: 40px 0;
+}
+
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+
+thead tr { background: linear-gradient(135deg, var(--a1), var(--a2)); }
+thead th {
+  padding: 16px 20px;
+  text-align: left;
+  font-weight: 700;
+  color: #fff;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+tbody tr { border-bottom: 1px solid rgba(255, 255, 255, 0.05); transition: background 0.2s; }
+tbody tr:hover { background: rgba(59, 130, 246, 0.06); }
+tbody tr:last-child { border-bottom: none; }
+tbody td { padding: 14px 20px; color: var(--ts); vertical-align: top; }
+tbody td:first-child { font-weight: 700; color: var(--tp); }
+
+/* ─────────────────────────────────────────
+   14. BLOQUE DE IMAGEN
+   ───────────────────────────────────────── */
+.img-block {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 44px 0;
+  box-shadow: var(--shadow);
+}
+
+.img-block img { width: 100%; display: block; }
+
+.img-block__caption {
+  background: var(--bg-card);
+  padding: 16px 24px;
+  font-size: 0.85rem;
+  color: var(--tm);
+  font-style: italic;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+.img-block__caption strong { color: var(--ts); font-style: normal; }
+
+/* ─────────────────────────────────────────
+   15. DIVISOR
+   ───────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 72px 0;
+}
+
+/* ─────────────────────────────────────────
+   16. REFERENCIAS (APA)
+   ───────────────────────────────────────── */
+.ref-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 44px 48px;
+  margin-bottom: 44px;
+}
+
+.ref-block h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 28px; }
+
+.ref-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.9rem;
+  color: var(--ts);
+  line-height: 1.7;
+  padding-left: 20px;
+  text-indent: -20px; /* Formato APA sangría francesa */
+}
+
+.ref-item:last-child { border-bottom: none; }
+.ref-item em { font-style: italic; }
+
+/* ─────────────────────────────────────────
+   17. FOOTER
+   ───────────────────────────────────────── */
+.footer {
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding: 48px 28px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer__inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.footer__logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--a1), var(--a3));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.footer p { font-size: 0.85rem; color: var(--tm); margin-bottom: 6px; }
+
+.footer__tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.footer__tag {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--tm);
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* ─────────────────────────────────────────
+   18. ANIMACIONES
+   ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─────────────────────────────────────────
+   19. RESPONSIVE
+   ───────────────────────────────────────── */
+@media (max-width: 768px) {
+  .menu-btn { display: flex; align-items: center; justify-content: center; }
+
+  .topbar-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(4, 7, 16, 0.98);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    padding: 24px 28px;
+    gap: 18px;
+  }
+
+  .topbar-nav.open { display: flex; }
+  
+  .hero__body    { padding: 44px 20px 60px; }
+  .course-strip  { grid-template-columns: 1fr; }
+  .ref-block     { padding: 32px 24px; }
+  .intro-block   { padding: 32px 24px; }
+  .layer-card    { padding: 28px 24px; }
+}
